@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тематические направления — ЦСХД</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #C7DCE8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 1180px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* ===== Шапка ===== */
+  .header {
+    background: #3C4D5C;
+    border-radius: 14px;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left { display: flex; align-items: baseline; gap: 18px; }
+  .header .logo { color: #FFFFFF; font-size: 26px; font-weight: 700; letter-spacing: 0.5px; }
+  .header .subtitle { color: #E6EDF3; font-size: 14px; font-family: 'Arial', sans-serif; }
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  .header-right .profile-link { color: #E6EDF3; font-size: 15px; text-decoration: none; font-family: 'Georgia', serif; }
+  .header-right .profile-link:hover { text-decoration: underline; }
+  .logout-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%; text-decoration: none; transition: 0.15s;
+  }
+  .logout-btn:hover { background: rgba(255,255,255,0.12); }
+  .logout-btn svg {
+    width: 22px; height: 22px; stroke: #E6EDF3; fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* ===== Хлебные крошки ===== */
+  .breadcrumbs {
+    background: #F5F2EC; border-radius: 16px; padding: 16px 24px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 17px; color: #2F4658;
+    box-shadow: 0 3px 10px rgba(47, 70, 88, 0.10);
+  }
+  .breadcrumbs .back-arrow {
+    display: flex; align-items: center; color: #2F4658;
+    text-decoration: none; margin-right: 6px;
+  }
+  .breadcrumbs .back-arrow svg {
+    width: 20px; height: 20px; stroke: #2F4658; fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .breadcrumbs a { color: #2F4658; text-decoration: none; }
+  .breadcrumbs a:hover { text-decoration: underline; }
+  .breadcrumbs .sep { color: #6B8597; }
+
+  /* ===== Заголовок-карточка ===== */
+  .title-card {
+    background: #F5F2EC;
+    border-radius: 18px;
+    padding: 20px 36px;
+    box-shadow: 0 6px 16px rgba(47, 70, 88, 0.14);
+  }
+  .page-title {
+    font-size: 30px;
+    font-weight: 700;
+    color: #2F4658;
+    margin: 0;
+  }
+
+  /* ===== Карточка со списком ===== */
+  .list-card {
+    background: #F5F2EC;
+    border-radius: 18px;
+    padding: 22px 28px 26px 28px;
+    box-shadow: 0 6px 16px rgba(47, 70, 88, 0.14);
+  }
+  .directions-list {
+    margin: 0;
+    padding-left: 26px;
+    font-size: 14.5px;
+    line-height: 1.38;
+    color: #22313F;
+  }
+  .directions-list li {
+    padding-left: 2px;
+    margin-bottom: 2px;
+  }
+  .directions-list li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ===== Футер ===== */
+  .footer {
+    background: #3C4D5C; border-radius: 14px; padding: 14px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    color: #E6EDF3; font-size: 14px; font-family: 'Arial', sans-serif;
+  }
+  .footer .powered { color: #E6EDF3; text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Шапка -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">ЦСХД</div>
+        <div class="subtitle">Админ-панель</div>
+      </div>
+      <div class="header-right">
+        <a href="личный кабинет.html" class="profile-link">Личный кабинет</a>
+        <a href="авторизация.html" class="logout-btn" title="Выход">
+          <svg viewBox="0 0 24 24">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Хлебные крошки -->
+    <div class="breadcrumbs">
+      <a href="главная.html" class="back-arrow" title="Назад">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a href="главная.html">/ Главная</a>
+      <span class="sep">/</span>
+      <span>Тематические направления</span>
+    </div>
+
+    <!-- Заголовок -->
+    <section class="title-card">
+      <h1 class="page-title">Тематические направления</h1>
+    </section>
+
+    <!-- Список -->
+    <section class="list-card">
+      <ol class="directions-list">
+        <li>Информационные технологии: программирование (ИТП)</li>
+        <li>Информационные технологии: криптография (ИТК)</li>
+        <li>Медиатехнологии: журналистика (МЖУ)</li>
+        <li>Медиатехнологии: фото и видео (МФВ)</li>
+        <li>Цифровое производство и прототипирование (ЦПП)</li>
+        <li>Биология (БИО)</li>
+        <li>Информационные технологии: дополненная и виртуальная реальность (ДВР)</li>
+        <li>Нанотехнологии (НАН)</li>
+        <li>Начальное техническое моделирование (НТМ)</li>
+        <li>Искусство декоративно-прикладное (ИДП)</li>
+        <li>Одежды дизайн и моделирование (ОДМ)</li>
+        <li>Ведомототриал (ВМТ)</li>
+        <li>Общее техническое моделирование (ОТМ)</li>
+        <li>Радиопеленгация и спортивное ориентирование (РСО)</li>
+        <li>Физика (ФИЗ)</li>
+        <li>Химия (ХИМ)</li>
+        <li>Информационные технологии: цифровая графика (ИТГ)</li>
+      </ol>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+      <span>© ЦСХД 2026</span>
+      <span class="powered">Powered by Yii Framework</span>
+    </footer>
+
+  </div>
+</body>
+</html>

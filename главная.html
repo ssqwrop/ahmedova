@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Главная — ЦСХД</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #C7DCE8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 1180px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* ===== Шапка ===== */
+  .header {
+    background: #3C4D5C;
+    border-radius: 14px;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+  }
+  .header .logo {
+    color: #FFFFFF;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .header .subtitle {
+    color: #E6EDF3;
+    font-size: 14px;
+    font-family: 'Arial', sans-serif;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .header-right .profile-link {
+    color: #E6EDF3;
+    font-size: 15px;
+    text-decoration: none;
+    font-family: 'Georgia', serif;
+  }
+  .header-right .profile-link:hover {
+    text-decoration: underline;
+  }
+  .logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: #E6EDF3;
+    text-decoration: none;
+    transition: 0.15s;
+  }
+  .logout-btn:hover {
+    background: rgba(255,255,255,0.12);
+  }
+  .logout-btn svg {
+    width: 22px;
+    height: 22px;
+    stroke: #E6EDF3;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ===== Сетка карточек ===== */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  /* Карточка с эффектом переворота */
+  .card {
+    perspective: 1400px;
+    height: 290px;
+    cursor: pointer;
+  }
+
+  .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+
+  .card.flipped .card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    background: #F5F2EC;
+    border-radius: 20px;
+    box-shadow: 0 6px 16px rgba(47, 70, 88, 0.18);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    padding: 26px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Передняя сторона */
+  .card-front {
+    justify-content: flex-start;
+    text-align: center;
+  }
+  .card-icon {
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .card-icon svg {
+    width: 78px;
+    height: 78px;
+    stroke: #2F4658;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .card-title {
+    font-family: 'Georgia', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: #2F4658;
+    margin-bottom: 10px;
+  }
+  .card-desc {
+    font-family: 'Georgia', serif;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #4A5E6E;
+    text-align: center;
+  }
+
+  /* Обратная сторона */
+  .card-back {
+    transform: rotateY(180deg);
+    justify-content: flex-start;
+    padding: 20px 20px;
+  }
+  .card-back .card-title {
+    font-size: 23px;
+    margin-bottom: 14px;
+  }
+  .back-links {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .back-links.two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 12px;
+  }
+  .back-links.two-col .back-link.full {
+    grid-column: 1 / -1;
+  }
+  .back-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 4px 10px;
+    background: #5E899D;
+    color: #FFFFFF;
+    border-radius: 14px;
+    font-family: 'Georgia', serif;
+    font-size: 12.5px;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.15s;
+  }
+  .back-link:hover {
+    background: #4A7387;
+  }
+
+  /* ===== Футер ===== */
+  .footer {
+    background: #3C4D5C;
+    border-radius: 14px;
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #E6EDF3;
+    font-size: 14px;
+    font-family: 'Arial', sans-serif;
+  }
+  .footer .powered {
+    color: #E6EDF3;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 1000px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+    .card { height: 300px; }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Шапка -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">ЦСХД</div>
+        <div class="subtitle">Админ-панель</div>
+      </div>
+      <div class="header-right">
+        <a href="личный кабинет.html" class="profile-link">Личный кабинет</a>
+        <a href="авторизация.html" class="logout-btn" title="Выход">
+          <svg viewBox="0 0 24 24">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Сетка карточек -->
+    <main class="grid">
+
+      <!-- 1. Почта -->
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-icon">
+              <svg viewBox="0 0 64 64">
+                <rect x="8" y="16" width="48" height="34" rx="3"/>
+                <path d="M8 20l24 16 24-16"/>
+              </svg>
+            </div>
+            <h2 class="card-title">Почта</h2>
+            <p class="card-desc">Входящая и исходящая документация<br>учреждения</p>
+          </div>
+          <div class="card-face card-back">
+            <h2 class="card-title">Почта</h2>
+            <div class="back-links">
+              <a href="#" class="back-link">Входящая документация</a>
+              <a href="#" class="back-link">Исходящая документация</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Документооборот -->
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-icon">
+              <svg viewBox="0 0 64 64">
+                <path d="M18 10h20l8 8v34a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z"/>
+                <polyline points="38 10 38 18 46 18"/>
+                <line x1="22" y1="26" x2="42" y2="26"/>
+                <line x1="22" y1="32" x2="42" y2="32"/>
+                <line x1="22" y1="38" x2="36" y2="38"/>
+                <path d="M14 8c-3 0-4 2-4 4v36"/>
+              </svg>
+            </div>
+            <h2 class="card-title">Документооборот</h2>
+            <p class="card-desc">Приказы, положения и<br>учет ответственности работников</p>
+          </div>
+          <div class="card-face card-back">
+            <h2 class="card-title">Документооборот</h2>
+            <div class="back-links">
+              <a href="#" class="back-link">Приказы по основной деятельности</a>
+              <a href="#" class="back-link">Приказы по учету достижений</a>
+              <a href="#" class="back-link">Приказы по учебной деятельности</a>
+              <a href="#" class="back-link">Положения</a>
+              <a href="#" class="back-link">Учет ответственности работников</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Достижения -->
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-icon">
+              <svg viewBox="0 0 64 64">
+                <path d="M10 54h44"/>
+                <path d="M14 54V42h10v12"/>
+                <path d="M24 54V34h10v20"/>
+                <path d="M34 54V26h10v28"/>
+                <path d="M30 26V14"/>
+                <path d="M30 14h10l-2 4 2 4H30"/>
+                <circle cx="30" cy="20" r="3"/>
+              </svg>
+            </div>
+            <h2 class="card-title">Достижения</h2>
+            <p class="card-desc">Мероприятия и положения,<br>учёт достижений в мероприятиях</p>
+          </div>
+          <div class="card-face card-back">
+            <h2 class="card-title">Достижения</h2>
+            <div class="back-links">
+              <a href="#" class="back-link">Мероприятия</a>
+              <a href="#" class="back-link">Учет достижений в мероприятиях</a>
+              <a href="#" class="back-link">Положение о мероприятиях</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Учебная деятельность -->
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-icon">
+              <svg viewBox="0 0 64 64">
+                <rect x="14" y="10" width="36" height="20" rx="2"/>
+                <line x1="20" y1="17" x2="34" y2="17"/>
+                <line x1="20" y1="23" x2="40" y2="23"/>
+                <line x1="32" y1="30" x2="32" y2="40"/>
+                <line x1="18" y1="40" x2="46" y2="40"/>
+                <line x1="18" y1="40" x2="18" y2="46"/>
+                <line x1="32" y1="40" x2="32" y2="46"/>
+                <line x1="46" y1="40" x2="46" y2="46"/>
+                <circle cx="18" cy="52" r="4"/>
+                <circle cx="32" cy="52" r="4"/>
+                <circle cx="46" cy="52" r="4"/>
+              </svg>
+            </div>
+            <h2 class="card-title">Учебная деятельность</h2>
+            <p class="card-desc">Образовательные программы, учебные<br>группы,<br>сертификаты</p>
+          </div>
+          <div class="card-face card-back">
+            <h2 class="card-title">Учебная деятельность</h2>
+            <div class="back-links">
+              <a href="образовательые программы.html" class="back-link">Образовательные программы</a>
+              <a href="учебные группы.html" class="back-link">Учебные группы</a>
+              <a href="сертификаты.html" class="back-link">Генерация сертификатов</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Аналитика -->
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-icon">
+              <svg viewBox="0 0 64 64">
+                <circle cx="36" cy="26" r="16"/>
+                <line x1="24" y1="38" x2="12" y2="52"/>
+                <rect x="28" y="26" width="4" height="8"/>
+                <rect x="34" y="20" width="4" height="14"/>
+                <rect x="40" y="16" width="4" height="18"/>
+              </svg>
+            </div>
+            <h2 class="card-title">Аналитика</h2>
+            <p class="card-desc">Ошибки заполнения, защиты учебных<br>групп</p>
+          </div>
+          <div class="card-face card-back">
+            <h2 class="card-title">Аналитика</h2>
+            <div class="back-links">
+              <a href="#" class="back-link">Ошибки заполнения</a>
+              <a href="#" class="back-link">Защиты учебных групп</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Справочники -->
+      <div class="card">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <div class="card-icon">
+              <svg viewBox="0 0 64 64">
+                <path d="M10 16h20a4 4 0 0 1 4 4v28a4 4 0 0 0-4-4H10z"/>
+                <path d="M54 16H38a4 4 0 0 0-4 4v28a4 4 0 0 1 4-4h16z"/>
+                <line x1="14" y1="24" x2="26" y2="24"/>
+                <line x1="14" y1="30" x2="26" y2="30"/>
+                <line x1="38" y1="24" x2="50" y2="24"/>
+                <line x1="38" y1="30" x2="50" y2="30"/>
+              </svg>
+            </div>
+            <h2 class="card-title">Справочники</h2>
+            <p class="card-desc">Люди, организации, должности,<br>помещения,<br>участники деятельности</p>
+          </div>
+          <div class="card-face card-back">
+            <h2 class="card-title">Справочники</h2>
+            <div class="back-links two-col">
+              <a href="люди.html" class="back-link">Люди</a>
+              <a href="организации.html" class="back-link">Организации</a>
+              <a href="должности.html" class="back-link">Должности</a>
+              <a href="помещения.html" class="back-link">Помещения</a>
+              <a href="участники деятельности.html" class="back-link full">Участники деятельности</a>
+              <a href="тематические направления.html" class="back-link full">Тематические направления</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+      <span>© ЦСХД 2026</span>
+      <span class="powered">Powered by Yii Framework</span>
+    </footer>
+
+  </div>
+
+<script>
+  // Переворот карточки по клику
+  document.querySelectorAll('.card').forEach(function (card) {
+    card.addEventListener('click', function (e) {
+      // Если клик пришёл по ссылке внутри обратной стороны — не переворачиваем
+      if (e.target.closest('.back-link')) return;
+      card.classList.toggle('flipped');
+    });
+  });
+</script>
+</body>
+</html>

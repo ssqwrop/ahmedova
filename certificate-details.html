@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сертификат № 017740 — ЦСХД</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #C7DCE8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 1180px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* ===== Шапка ===== */
+  .header {
+    background: #3C4D5C;
+    border-radius: 14px;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left { display: flex; align-items: baseline; gap: 18px; }
+  .header .logo { color: #FFFFFF; font-size: 26px; font-weight: 700; letter-spacing: 0.5px; }
+  .header .subtitle { color: #E6EDF3; font-size: 14px; font-family: 'Arial', sans-serif; }
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  .header-right .profile-link { color: #E6EDF3; font-size: 15px; text-decoration: none; font-family: 'Georgia', serif; }
+  .header-right .profile-link:hover { text-decoration: underline; }
+  .logout-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%; text-decoration: none; transition: 0.15s;
+  }
+  .logout-btn:hover { background: rgba(255,255,255,0.12); }
+  .logout-btn svg {
+    width: 22px; height: 22px; stroke: #E6EDF3; fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* ===== Хлебные крошки ===== */
+  .breadcrumbs {
+    background: #F5F2EC; border-radius: 16px; padding: 16px 24px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 17px; color: #2F4658;
+    box-shadow: 0 3px 10px rgba(47, 70, 88, 0.10);
+  }
+  .breadcrumbs .back-arrow {
+    display: flex; align-items: center; color: #2F4658;
+    text-decoration: none; margin-right: 6px;
+  }
+  .breadcrumbs .back-arrow svg {
+    width: 20px; height: 20px; stroke: #2F4658; fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .breadcrumbs a { color: #2F4658; text-decoration: none; }
+  .breadcrumbs a:hover { text-decoration: underline; }
+  .breadcrumbs .sep { color: #6B8597; }
+
+  /* ===== Заголовок страницы (без карточки) ===== */
+  .page-title {
+    font-size: 34px;
+    font-weight: 700;
+    color: #2F4658;
+    margin: 2px 0 4px 0;
+  }
+
+  /* ===== Карточка ===== */
+  .panel {
+    background: #F5F2EC;
+    border-radius: 18px;
+    padding: 22px 26px 26px 26px;
+    box-shadow: 0 6px 16px rgba(47, 70, 88, 0.14);
+  }
+
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  .field-label {
+    font-size: 17px;
+    font-weight: 700;
+    color: #2F4658;
+    margin-bottom: 4px;
+  }
+  .field-value {
+    font-size: 16px;
+    color: #22313F;
+    padding-bottom: 6px;
+    border-bottom: 1.2px solid #3C4D5C;
+    line-height: 1.35;
+  }
+  .field-value.link-like {
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .field-value.link-like:hover {
+    color: #2E6E9E;
+  }
+
+  /* ===== Кнопки действий ===== */
+  .actions-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .btn-dark-teal {
+    height: 38px;
+    padding: 0 22px;
+    background: #4E7A8A;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Georgia', serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(47, 70, 88, 0.20);
+    transition: 0.15s;
+  }
+  .btn-dark-teal:hover {
+    background: #3F6877;
+  }
+
+  /* ===== Футер ===== */
+  .footer {
+    background: #3C4D5C; border-radius: 14px; padding: 14px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    color: #E6EDF3; font-size: 14px; font-family: 'Arial', sans-serif;
+  }
+  .footer .powered { color: #E6EDF3; text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Шапка -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">ЦСХД</div>
+        <div class="subtitle">Админ-панель</div>
+      </div>
+      <div class="header-right">
+        <a href="личный кабинет.html" class="profile-link">Личный кабинет</a>
+        <a href="авторизация.html" class="logout-btn" title="Выход">
+          <svg viewBox="0 0 24 24">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Хлебные крошки -->
+    <div class="breadcrumbs">
+      <a href="главная.html" class="back-arrow" title="Назад">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a href="главная.html">/ Главная</a>
+      <span class="sep">/</span>
+      <a href="certificates.html">Сертификаты</a>
+      <span class="sep">/</span>
+      <span>Сертификат № 017740</span>
+    </div>
+
+    <!-- Заголовок -->
+    <h1 class="page-title">Сертификат № 017740</h1>
+
+    <!-- Карточка -->
+    <section class="panel">
+      <div class="field">
+        <div class="field-label">Номер сертификата</div>
+        <div class="field-value">017740</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Наименование шаблона</div>
+        <div class="field-value">Основной бюджет</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Учащийся</div>
+        <div class="field-value link-like">Озерных Иван Андреевич</div>
+      </div>
+      <div class="field">
+        <div class="field-label">Учебная группа</div>
+        <div class="field-value link-like">ОТМ.1.ЕВЕ1.20250908.2</div>
+      </div>
+    </section>
+
+    <!-- Кнопки -->
+    <div class="actions-row">
+      <button type="button" class="btn-dark-teal">Скачать pdf-файл</button>
+      <button type="button" class="btn-dark-teal">Отправить pdf-файл по email</button>
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer">
+      <span>© ЦСХД 2026</span>
+      <span class="powered">Powered by Yii Framework</span>
+    </footer>
+
+  </div>
+</body>
+</html>

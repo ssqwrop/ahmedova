@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Группа ЯХТ.1.АМП1.20260611.1 — ЦСХД</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #C7DCE8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 1180px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* ===== Шапка ===== */
+  .header {
+    background: #3C4D5C;
+    border-radius: 14px;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left { display: flex; align-items: baseline; gap: 18px; }
+  .header .logo { color: #FFFFFF; font-size: 26px; font-weight: 700; letter-spacing: 0.5px; }
+  .header .subtitle { color: #E6EDF3; font-size: 14px; font-family: 'Arial', sans-serif; }
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  .header-right .profile-link { color: #E6EDF3; font-size: 15px; text-decoration: none; font-family: 'Georgia', serif; }
+  .header-right .profile-link:hover { text-decoration: underline; }
+  .logout-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%; text-decoration: none; transition: 0.15s;
+  }
+  .logout-btn:hover { background: rgba(255,255,255,0.12); }
+  .logout-btn svg {
+    width: 22px; height: 22px; stroke: #E6EDF3; fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* ===== Хлебные крошки ===== */
+  .breadcrumbs {
+    background: #F5F2EC; border-radius: 16px; padding: 16px 24px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 17px; color: #2F4658;
+    box-shadow: 0 3px 10px rgba(47, 70, 88, 0.10);
+  }
+  .breadcrumbs .back-arrow {
+    display: flex; align-items: center; color: #2F4658;
+    text-decoration: none; margin-right: 6px;
+  }
+  .breadcrumbs .back-arrow svg {
+    width: 20px; height: 20px; stroke: #2F4658; fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .breadcrumbs a { color: #2F4658; text-decoration: none; }
+  .breadcrumbs a:hover { text-decoration: underline; }
+  .breadcrumbs .sep { color: #6B8597; }
+
+  /* ===== Верхний блок ===== */
+  .toolbar-card {
+    background: #F5F2EC; border-radius: 18px; padding: 24px 36px 26px 36px;
+    box-shadow: 0 6px 16px rgba(47, 70, 88, 0.14);
+  }
+  .page-title { font-size: 34px; font-weight: 700; color: #2F4658; margin-bottom: 14px; }
+  .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+  .btn-teal {
+    height: 36px; padding: 0 20px; background: #7FB8B0; color: #1F3A3A;
+    border: none; border-radius: 10px; font-family: 'Georgia', serif;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 3px 8px rgba(47, 70, 88, 0.16); transition: 0.15s;
+  }
+  .btn-teal:hover { background: #6CA8A0; }
+  .btn-red {
+    height: 36px; padding: 0 20px; background: #C97A75; color: #FFFFFF;
+    border: none; border-radius: 10px; font-family: 'Georgia', serif;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 3px 8px rgba(47, 70, 88, 0.16); transition: 0.15s;
+  }
+  .btn-red:hover { background: #B36660; }
+
+  /* ===== Второй блок кнопок ===== */
+  .actions-card {
+    background: #F5F2EC; border-radius: 18px; padding: 18px 36px 20px 36px;
+    box-shadow: 0 6px 16px rgba(47, 70, 88, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .actions-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* ===== Блок ошибки ===== */
+  .error-banner {
+    background: #F5C7BE;
+    border: 2px solid #B36660;
+    border-radius: 14px;
+    padding: 16px 22px;
+    font-size: 17px;
+    color: #5C2A24;
+    font-family: 'Georgia', serif;
+    box-shadow: 0 4px 12px rgba(179, 102, 96, 0.25);
+    display: none;
+  }
+  .error-banner.visible { display: block; }
+
+  /* ===== Сетка двух колонок ===== */
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .panel {
+    background: #F5F2EC;
+    border-radius: 18px;
+    padding: 20px 24px 24px 24px;
+    box-shadow: 0 6px 16px rgba(47, 70, 88, 0.14);
+  }
+  .panel-heading {
+    text-align: center;
+    font-size: 19px;
+    font-weight: 700;
+    color: #2F4658;
+    margin-bottom: 12px;
+  }
+  .panel-heading.section {
+    margin-top: 14px;
+    margin-bottom: 10px;
+  }
+
+  /* Поля */
+  .field { margin-bottom: 10px; }
+  .field-label {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2F4658;
+    margin-bottom: 3px;
+  }
+  .field-value {
+    font-size: 14px;
+    color: #22313F;
+    padding-bottom: 5px;
+    border-bottom: 1.2px solid #3C4D5C;
+    line-height: 1.35;
+    min-height: 22px;
+  }
+  .field-value.link-like {
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .field-value.link-like:hover { color: #2E6E9E; }
+
+  /* Файлы */
+  .files-heading {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 700;
+    color: #2F4658;
+    margin: 16px 0 12px 0;
+  }
+  .files-row {
+    display: flex;
+    justify-content: space-around;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .file-item {
+    text-align: center;
+    font-size: 13px;
+    color: #22313F;
+    line-height: 1.25;
+    width: 140px;
+    cursor: pointer;
+  }
+  .file-item:hover { text-decoration: underline; }
+  .file-item svg {
+    width: 48px;
+    height: 48px;
+    stroke: #2F4658;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    margin-bottom: 6px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ===== Футер ===== */
+  .footer {
+    background: #3C4D5C; border-radius: 14px; padding: 14px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    color: #E6EDF3; font-size: 14px; font-family: 'Arial', sans-serif;
+  }
+  .footer .powered { color: #E6EDF3; text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .columns { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Шапка -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">ЦСХД</div>
+        <div class="subtitle">Админ-панель</div>
+      </div>
+      <div class="header-right">
+        <a href="личный кабинет.html" class="profile-link">Личный кабинет</a>
+        <a href="авторизация.html" class="logout-btn" title="Выход">
+          <svg viewBox="0 0 24 24">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Хлебные крошки -->
+    <div class="breadcrumbs">
+      <a href="главная.html" class="back-arrow" title="Назад">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a href="главная.html">/ Главная</a>
+      <span class="sep">/</span>
+      <a href="groups.html">Учебные группы</a>
+      <span class="sep">/</span>
+      <span>Группа ЯХТ.1.АМП1.20260611.1</span>
+    </div>
+
+    <!-- Верхний блок -->
+    <section class="toolbar-card">
+      <h1 class="page-title">ЯХТ.1.АМП1.20260611.1</h1>
+      <div class="toolbar">
+        <button type="button" class="btn-teal">Редактировать</button>
+        <button type="button" class="btn-red" id="btnDelete">Удалить</button>
+        <button type="button" class="btn-teal">Открыть журнал</button>
+        <button type="button" class="btn-teal">Архивировать</button>
+      </div>
+    </section>
+
+    <!-- Второй блок действий -->
+    <section class="actions-card">
+      <div class="actions-row">
+        <button type="button" class="btn-teal">Скачать КУГ</button>
+        <button type="button" class="btn-teal">Сформировать протокол</button>
+        <button type="button" class="btn-teal">Скачать журнал</button>
+      </div>
+      <div class="actions-row">
+        <button type="button" class="btn-red">Простить ошибки</button>
+        <button type="button" class="btn-teal">Сгенерировать сертификаты</button>
+        <button type="button" class="btn-teal">Отправить сертификаты</button>
+      </div>
+    </section>
+
+    <!-- Блок ошибки -->
+    <div class="error-banner" id="errorBanner">
+      Ошибка ЭД011: Во входящем письме отсутствует скан документа
+    </div>
+
+    <!-- Две колонки -->
+    <div class="columns">
+
+      <!-- Левая колонка: Основное -->
+      <section class="panel">
+        <h2 class="panel-heading">Основное</h2>
+
+        <div class="field">
+          <div class="field-label">Отдел</div>
+          <div class="field-value">Центр одаренных детей</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Педагоги</div>
+          <div class="field-value link-like">Андрияускас М. П.</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Период обучения</div>
+          <div class="field-value">11.06.26 - 07.07.26</div>
+        </div>
+
+        <h2 class="panel-heading section">Программа и форма обучения</h2>
+        <div class="field">
+          <div class="field-label">Образ. программа</div>
+          <div class="field-value link-like">От юнги до шкипера</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Форма обучения</div>
+          <div class="field-value">Бюджет сетевая</div>
+        </div>
+
+        <h2 class="panel-heading section">Приказы</h2>
+        <div class="field">
+          <div class="field-label">Загрузка приказов</div>
+          <div class="field-value">Разрешена</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Документы</div>
+          <div class="field-value">Приказ № 13-01/14 О зачислении на обучение по дополнительной общеразвивающей программе</div>
+        </div>
+
+        <h2 class="panel-heading section">Дополнительная информация</h2>
+        <div class="field">
+          <div class="field-label">Выработка чел/ч</div>
+          <div class="field-value">84 / 252</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Кол-во детей</div>
+          <div class="field-value">7 (включая отчисленных и переведенных)</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Кол-во занятий</div>
+          <div class="field-value">36 академических часа</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Допущена к итоговому контролю</div>
+          <div class="field-value">Нет</div>
+        </div>
+      </section>
+
+      <!-- Правая колонка: Учебный график и состав -->
+      <section class="panel">
+        <h2 class="panel-heading">Учебный график и состав</h2>
+
+        <div class="field">
+          <div class="field-label">Расписание</div>
+          <div class="field-value"></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Состав группы</div>
+          <div class="field-value"></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Итоговый контроль</div>
+          <div class="field-value"></div>
+        </div>
+
+        <div class="files-heading">Файлы</div>
+        <div class="files-row">
+          <div class="file-item">
+            <svg viewBox="0 0 64 64">
+              <path d="M16 8h22l10 10v38a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z"/>
+              <polyline points="38 8 38 18 48 18"/>
+              <line x1="20" y1="28" x2="44" y2="28"/>
+              <line x1="20" y1="35" x2="44" y2="35"/>
+              <line x1="20" y1="42" x2="36" y2="42"/>
+            </svg>
+            Фотоматериалы
+          </div>
+          <div class="file-item">
+            <svg viewBox="0 0 64 64">
+              <path d="M16 8h22l10 10v38a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z"/>
+              <polyline points="38 8 38 18 48 18"/>
+              <line x1="20" y1="28" x2="44" y2="28"/>
+              <line x1="20" y1="35" x2="44" y2="35"/>
+              <line x1="20" y1="42" x2="36" y2="42"/>
+            </svg>
+            Презентационные материалы
+          </div>
+          <div class="file-item">
+            <svg viewBox="0 0 64 64">
+              <path d="M16 8h22l10 10v38a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2z"/>
+              <polyline points="38 8 38 18 48 18"/>
+              <line x1="20" y1="28" x2="44" y2="28"/>
+              <line x1="20" y1="35" x2="44" y2="35"/>
+              <line x1="20" y1="42" x2="36" y2="42"/>
+            </svg>
+            Рабочие материалы
+          </div>
+        </div>
+
+        <div class="panel-heading section">Свойства</div>
+        <div class="field">
+          <div class="field-label">Создатель карточки</div>
+          <div class="field-value">Беликова Светлана Викторовна</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Последний редактор</div>
+          <div class="field-value">Беликова Светлана Викторовна</div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer">
+      <span>© ЦСХД 2026</span>
+      <span class="powered">Powered by Yii Framework</span>
+    </footer>
+
+  </div>
+
+<script>
+  const btnDelete = document.getElementById('btnDelete');
+  const errorBanner = document.getElementById('errorBanner');
+  btnDelete.addEventListener('click', () => {
+    errorBanner.classList.toggle('visible');
+  });
+</script>
+</body>
+</html>

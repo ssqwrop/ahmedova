@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сертификаты — ЦСХД</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #C7DCE8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 1180px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* ===== Шапка ===== */
+  .header {
+    background: #3C4D5C;
+    border-radius: 14px;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left { display: flex; align-items: baseline; gap: 18px; }
+  .header .logo { color: #FFFFFF; font-size: 26px; font-weight: 700; letter-spacing: 0.5px; }
+  .header .subtitle { color: #E6EDF3; font-size: 14px; font-family: 'Arial', sans-serif; }
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  .header-right .profile-link { color: #E6EDF3; font-size: 15px; text-decoration: none; font-family: 'Georgia', serif; }
+  .header-right .profile-link:hover { text-decoration: underline; }
+  .logout-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%; text-decoration: none; transition: 0.15s;
+  }
+  .logout-btn:hover { background: rgba(255,255,255,0.12); }
+  .logout-btn svg {
+    width: 22px; height: 22px; stroke: #E6EDF3; fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* ===== Хлебные крошки ===== */
+  .breadcrumbs {
+    background: #F5F2EC; border-radius: 16px; padding: 16px 24px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 17px; color: #2F4658;
+    box-shadow: 0 3px 10px rgba(47, 70, 88, 0.10);
+  }
+  .breadcrumbs .back-arrow {
+    display: flex; align-items: center; color: #2F4658;
+    text-decoration: none; margin-right: 6px;
+  }
+  .breadcrumbs .back-arrow svg {
+    width: 20px; height: 20px; stroke: #2F4658; fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .breadcrumbs a { color: #2F4658; text-decoration: none; }
+  .breadcrumbs a:hover { text-decoration: underline; }
+  .breadcrumbs .sep { color: #6B8597; }
+
+  /* ===== Верхний блок ===== */
+  .toolbar-card {
+    background: #F5F2EC; border-radius: 18px; padding: 26px 40px;
+    box-shadow: 0 6px 16px rgba(47, 70, 88, 0.14); position: relative;
+  }
+  .page-title { font-size: 34px; font-weight: 700; color: #2F4658; margin-bottom: 16px; }
+  .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .btn-teal {
+    height: 40px; padding: 0 22px; background: #7FB8B0; color: #1F3A3A;
+    border: none; border-radius: 10px; font-family: 'Georgia', serif;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 3px 8px rgba(47, 70, 88, 0.16); transition: 0.15s;
+  }
+  .btn-teal:hover { background: #6CA8A0; }
+  .dropdown-wrap { position: relative; }
+  .icon-btn {
+    width: 42px; height: 42px; border-radius: 10px; background: #A9D2DC;
+    border: none; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: 0 3px 8px rgba(47, 70, 88, 0.16); transition: 0.15s;
+  }
+  .icon-btn:hover { background: #97C4D0; }
+  .icon-btn.active { background: #8FBFCC; }
+  .icon-btn svg {
+    width: 22px; height: 22px; stroke: #2F4658; fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* ===== Фильтр ===== */
+  .filter-panel {
+    background: #F5F2EC; border-radius: 18px; padding: 20px 26px 24px 26px;
+    box-shadow: 0 6px 16px rgba(47, 70, 88, 0.14); display: none;
+  }
+  .filter-panel.open { display: block; }
+  .filter-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 18px;
+    margin-bottom: 20px;
+  }
+  .filter-field input {
+    width: 100%; height: 32px; padding: 0 16px;
+    font-size: 13px; font-family: 'Georgia', serif; color: #22313F;
+    background: #CDE6F5; border: 2px solid #6FA5C4;
+    border-radius: 16px; outline: none;
+  }
+  .filter-field input::placeholder { color: #2F4658; font-weight: 600; }
+  .filter-field input:focus { border-color: #3C7EA6; background: #DCEFFA; }
+  .filter-actions { display: flex; justify-content: center; gap: 16px; }
+  .btn-search {
+    height: 42px; padding: 0 30px; background: #7FB8B0; color: #1F3A3A;
+    border: none; border-radius: 12px; font-family: 'Georgia', serif;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 3px 8px rgba(47, 70, 88, 0.16);
+  }
+  .btn-search:hover { background: #6CA8A0; }
+  .btn-clear {
+    height: 42px; padding: 0 26px; background: #6F9BB5; color: #FFFFFF;
+    border: none; border-radius: 12px; font-family: 'Georgia', serif;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 3px 8px rgba(47, 70, 88, 0.16);
+  }
+  .btn-clear:hover { background: #5C87A0; }
+
+  /* Счётчик записей */
+  .records-info {
+    font-size: 15px;
+    color: #2F4658;
+    padding-left: 4px;
+  }
+
+  /* ===== Таблица ===== */
+  .table-card {
+    background: #F5F2EC; border-radius: 18px;
+    box-shadow: 0 6px 16px rgba(47, 70, 88, 0.14); overflow: hidden;
+  }
+  .table-wrap { width: 100%; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; color: #22313F; }
+  thead th {
+    text-align: left; padding: 10px 10px; font-weight: 600;
+    color: #2F4658; border-bottom: 1.5px solid #2F4658;
+    vertical-align: middle; line-height: 1.2;
+  }
+  tbody td {
+    padding: 5px 10px; vertical-align: middle;
+    border-bottom: 1px solid #E3DDD3; line-height: 1.25;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+
+  /* Строка кликабельна */
+  tbody tr { cursor: pointer; transition: background 0.15s; }
+  tbody tr:hover { background: #ECE6DD; }
+
+  /* Чекбокс-кружок */
+  .checkbox-cell { width: 34px; text-align: center; cursor: default; }
+  .circle-check {
+    width: 16px; height: 16px; border-radius: 50%;
+    border: 1.5px solid #2F4658;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer; background: transparent;
+    font-size: 10px; color: #FFFFFF; font-weight: 700;
+    vertical-align: middle;
+  }
+  .circle-check.checked { background: #2F4658; }
+
+  .link-cell {
+    color: #2F4658;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .link-cell:hover { color: #2E6E9E; }
+
+  /* ===== Пагинация ===== */
+  .pagination {
+    display: flex; justify-content: center; align-items: center;
+    gap: 8px; padding: 6px 0 4px 0; font-size: 18px; color: #5B7285;
+  }
+  .pagination a { color: #5B7285; text-decoration: none; }
+  .pagination a:hover { color: #2F4658; }
+  .pagination .current { color: #2F4658; font-weight: 700; }
+
+  /* ===== Футер ===== */
+  .footer {
+    background: #3C4D5C; border-radius: 14px; padding: 14px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    color: #E6EDF3; font-size: 14px; font-family: 'Arial', sans-serif;
+  }
+  .footer .powered { color: #E6EDF3; text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Шапка -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">ЦСХД</div>
+        <div class="subtitle">Админ-панель</div>
+      </div>
+      <div class="header-right">
+        <a href="личный кабинет.html" class="profile-link">Личный кабинет</a>
+        <a href="авторизация.html" class="logout-btn" title="Выход">
+          <svg viewBox="0 0 24 24">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Хлебные крошки -->
+    <div class="breadcrumbs">
+      <a href="главная.html" class="back-arrow" title="Назад">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a href="главная.html">/ Главная</a>
+      <span class="sep">/</span>
+      <span>Сертификаты</span>
+    </div>
+
+    <!-- Верхний блок -->
+    <section class="toolbar-card">
+      <h1 class="page-title">Сертификаты</h1>
+      <div class="toolbar">
+        <button type="button" class="btn-teal">Добавить сертификаты</button>
+        <div class="dropdown-wrap">
+          <button type="button" class="icon-btn" id="btnFilter" title="Фильтр">
+            <svg viewBox="0 0 24 24">
+              <polygon points="3 5 21 5 14 13 14 20 10 18 10 13 3 5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Панель фильтра -->
+    <section class="filter-panel" id="filterPanel">
+      <div class="filter-grid">
+        <div class="filter-field"><input type="text" placeholder="Номер сертификата"></div>
+        <div class="filter-field"><input type="text" placeholder="Наименование шаблона"></div>
+        <div class="filter-field"><input type="text" placeholder="Учащийся"></div>
+        <div class="filter-field"><input type="text" placeholder="Учебная группа"></div>
+        <div class="filter-field"><input type="text" placeholder="Дата защиты с"></div>
+        <div class="filter-field"><input type="text" placeholder="Дата защиты до"></div>
+      </div>
+      <div class="filter-actions">
+        <button type="button" class="btn-search">Поиск</button>
+        <button type="button" class="btn-clear">Очистить</button>
+      </div>
+    </section>
+
+    <!-- Счётчик -->
+    <div class="records-info">Показаны записи 1-20 из 17 609.</div>
+
+    <!-- Таблица -->
+    <section class="table-card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="checkbox-cell"></th>
+              <th>№ п/п</th>
+              <th>Номер сертификата</th>
+              <th>Наименование шаблона</th>
+              <th>Учащийся</th>
+              <th>Учебная группа</th>
+              <th>Дата защиты</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr onclick="window.location.href='certificate-details.html'">
+              <td class="checkbox-cell"><span class="circle-check"></span></td>
+              <td>1</td>
+              <td><span class="link-cell">017740</span></td>
+              <td><span class="link-cell">Основной бюджет</span></td>
+              <td><span class="link-cell">Озерных Иван Андреевич</span></td>
+              <td><span class="link-cell">ОТМ.1.ЕВЕ1.20250908.2</span></td>
+              <td>10.06.2026</td>
+            </tr>
+            <tr onclick="window.location.href='certificate-details.html'">
+              <td class="checkbox-cell"><span class="circle-check checked">✓</span></td>
+              <td>1</td>
+              <td><span class="link-cell">017740</span></td>
+              <td><span class="link-cell">Основной бюджет</span></td>
+              <td><span class="link-cell">Озерных Иван Андреевич</span></td>
+              <td><span class="link-cell">ОТМ.1.ЕВЕ1.20250908.2</span></td>
+              <td>10.06.2026</td>
+            </tr>
+            <tr onclick="window.location.href='certificate-details.html'">
+              <td class="checkbox-cell"><span class="circle-check"></span></td>
+              <td>1</td>
+              <td><span class="link-cell">017740</span></td>
+              <td><span class="link-cell">Основной бюджет</span></td>
+              <td><span class="link-cell">Озерных Иван Андреевич</span></td>
+              <td><span class="link-cell">ОТМ.1.ЕВЕ1.20250908.2</span></td>
+              <td>10.06.2026</td>
+            </tr>
+            <tr onclick="window.location.href='certificate-details.html'">
+              <td class="checkbox-cell"><span class="circle-check checked">✓</span></td>
+              <td>1</td>
+              <td><span class="link-cell">017740</span></td>
+              <td><span class="link-cell">Основной бюджет</span></td>
+              <td><span class="link-cell">Озерных Иван Андреевич</span></td>
+              <td><span class="link-cell">ОТМ.1.ЕВЕ1.20250908.2</span></td>
+              <td>10.06.2026</td>
+            </tr>
+            <tr onclick="window.location.href='certificate-details.html'">
+              <td class="checkbox-cell"><span class="circle-check"></span></td>
+              <td>1</td>
+              <td><span class="link-cell">017740</span></td>
+              <td><span class="link-cell">Основной бюджет</span></td>
+              <td><span class="link-cell">Озерных Иван Андреевич</span></td>
+              <td><span class="link-cell">ОТМ.1.ЕВЕ1.20250908.2</span></td>
+              <td>10.06.2026</td>
+            </tr>
+            <tr onclick="window.location.href='certificate-details.html'">
+              <td class="checkbox-cell"><span class="circle-check checked">✓</span></td>
+              <td>1</td>
+              <td><span class="link-cell">017740</span></td>
+              <td><span class="link-cell">Основной бюджет</span></td>
+              <td><span class="link-cell">Озерных Иван Андреевич</span></td>
+              <td><span class="link-cell">ОТМ.1.ЕВЕ1.20250908.2</span></td>
+              <td>10.06.2026</td>
+            </tr>
+            <tr onclick="window.location.href='certificate-details.html'">
+              <td class="checkbox-cell"><span class="circle-check"></span></td>
+              <td>1</td>
+              <td><span class="link-cell">017740</span></td>
+              <td><span class="link-cell">Основной бюджет</span></td>
+              <td><span class="link-cell">Озерных Иван Андреевич</span></td>
+              <td><span class="link-cell">ОТМ.1.ЕВЕ1.20250908.2</span></td>
+              <td>10.06.2026</td>
+            </tr>
+            <tr onclick="window.location.href='certificate-details.html'">
+              <td class="checkbox-cell"><span class="circle-check checked">✓</span></td>
+              <td>1</td>
+              <td><span class="link-cell">017740</span></td>
+              <td><span class="link-cell">Основной бюджет</span></td>
+              <td><span class="link-cell">Озерных Иван Андреевич</span></td>
+              <td><span class="link-cell">ОТМ.1.ЕВЕ1.20250908.2</span></td>
+              <td>10.06.2026</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Пагинация -->
+    <div class="pagination">
+      <a href="#">&lt;</a>
+      <span class="current">1</span>
+      <a href="#">&gt;</a>
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer">
+      <span>© ЦСХД 2026</span>
+      <span class="powered">Powered by Yii Framework</span>
+    </footer>
+
+  </div>
+
+<script>
+  const btnFilter = document.getElementById('btnFilter');
+  const filterPanel = document.getElementById('filterPanel');
+
+  btnFilter.addEventListener('click', (e) => {
+    e.stopPropagation();
+    filterPanel.classList.toggle('open');
+    btnFilter.classList.toggle('active');
+  });
+
+  // Переключение кружков-чекбоксов (и чтобы клик по ним не уводил со страницы)
+  document.querySelectorAll('.circle-check').forEach(cb => {
+    cb.addEventListener('click', (e) => {
+      e.stopPropagation();
+      cb.classList.toggle('checked');
+      cb.textContent = cb.classList.contains('checked') ? '✓' : '';
+    });
+  });
+</script>
+</body>
+</html>

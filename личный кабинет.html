@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Личный кабинет — ЦСХД</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #C7DCE8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 1180px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* ===== Шапка ===== */
+  .header {
+    background: #3C4D5C;
+    border-radius: 14px;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+  }
+  .header .logo {
+    color: #FFFFFF;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .header .subtitle {
+    color: #E6EDF3;
+    font-size: 14px;
+    font-family: 'Arial', sans-serif;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .header-right .profile-link {
+    color: #E6EDF3;
+    font-size: 15px;
+    text-decoration: none;
+    font-family: 'Georgia', serif;
+  }
+  .header-right .profile-link:hover {
+    text-decoration: underline;
+  }
+  .logout-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: #E6EDF3;
+    text-decoration: none;
+    transition: 0.15s;
+  }
+  .logout-btn:hover {
+    background: rgba(255,255,255,0.12);
+  }
+  .logout-btn svg {
+    width: 22px;
+    height: 22px;
+    stroke: #E6EDF3;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ===== Хлебные крошки ===== */
+  .breadcrumbs {
+    background: #F5F2EC;
+    border-radius: 16px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    color: #2F4658;
+    box-shadow: 0 3px 10px rgba(47, 70, 88, 0.10);
+  }
+  .breadcrumbs .back-arrow {
+    display: flex;
+    align-items: center;
+    color: #2F4658;
+    text-decoration: none;
+    margin-right: 6px;
+  }
+  .breadcrumbs .back-arrow svg {
+    width: 20px;
+    height: 20px;
+    stroke: #2F4658;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .breadcrumbs a {
+    color: #2F4658;
+    text-decoration: none;
+  }
+  .breadcrumbs a:hover {
+    text-decoration: underline;
+  }
+  .breadcrumbs .sep {
+    color: #6B8597;
+  }
+
+  /* ===== Основная сетка ===== */
+  .content {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* Левая колонка */
+  .left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .info-card {
+    background: #F5F2EC;
+    border-radius: 18px;
+    padding: 20px 24px 8px 24px;
+    box-shadow: 0 6px 16px rgba(47, 70, 88, 0.14);
+  }
+  .info-row {
+    margin-bottom: 14px;
+  }
+  .info-label {
+    font-size: 15px;
+    color: #4A5E6E;
+    margin-bottom: 4px;
+  }
+  .info-value {
+    font-size: 15px;
+    font-weight: 700;
+    color: #2F4658;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid #2F4658;
+  }
+
+  .btn-change-password {
+    align-self: flex-start;
+    background: #3C4D5C;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 28px;
+    font-family: 'Arial', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(47, 70, 88, 0.20);
+    transition: 0.15s;
+  }
+  .btn-change-password:hover {
+    background: #2F3E4B;
+  }
+
+  /* Правая колонка */
+  .permissions-card {
+    background: #F5F2EC;
+    border-radius: 18px;
+    padding: 26px 34px 30px 34px;
+    box-shadow: 0 6px 16px rgba(47, 70, 88, 0.14);
+  }
+  .permissions-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid #2F4658;
+    margin-bottom: 14px;
+  }
+  .permissions-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #2F4658;
+  }
+  .permissions-count {
+    font-size: 24px;
+    color: #4A5E6E;
+  }
+  .permissions-list {
+    list-style: none;
+  }
+  .permissions-list li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 10px;
+    font-size: 17px;
+    color: #2F4658;
+    line-height: 1.3;
+  }
+  .permissions-list li::before {
+    content: '•';
+    position: absolute;
+    left: 6px;
+    top: 0;
+    color: #2F4658;
+    font-size: 18px;
+  }
+
+  /* ===== Футер ===== */
+  .footer {
+    background: #3C4D5C;
+    border-radius: 14px;
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #E6EDF3;
+    font-size: 14px;
+    font-family: 'Arial', sans-serif;
+  }
+  .footer .powered {
+    color: #E6EDF3;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .content { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Шапка -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">ЦСХД</div>
+        <div class="subtitle">Админ-панель</div>
+      </div>
+      <div class="header-right">
+        <a href="profile.html" class="profile-link">Личный кабинет</a>
+        <a href="login.html" class="logout-btn" title="Выход">
+          <svg viewBox="0 0 24 24">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Хлебные крошки -->
+    <div class="breadcrumbs">
+      <a href="главная.html" class="back-arrow" title="Назад">
+        <svg viewBox="0 0 24 24">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </a>
+      <a href="главная.html">/ Главная</a>
+      <span class="sep">/</span>
+      <span>Личный кабинет</span>
+      <span class="sep">/</span>
+      <span>ПрактикантФамилия ПрактикантИмя ПрактикантОтчество</span>
+    </div>
+
+    <!-- Основной контент -->
+    <main class="content">
+
+      <!-- Левая колонка -->
+      <div class="left-col">
+        <div class="info-card">
+          <div class="info-row">
+            <div class="info-label">Surname</div>
+            <div class="info-value">ПрактикантФамилия</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Firstname</div>
+            <div class="info-value">ПрактикантИмя</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Patronymic</div>
+            <div class="info-value">ПрактикантОтчество</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Username</div>
+            <div class="info-value">praktikant@schooltech.ru</div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-change-password">Изменить пароль</button>
+      </div>
+
+      <!-- Правая колонка -->
+      <div class="permissions-card">
+        <div class="permissions-head">
+          <h1 class="permissions-title">Разрешения</h1>
+          <span class="permissions-count">16</span>
+        </div>
+        <ul class="permissions-list">
+          <li>Просмотр учебных групп своего отдела</li>
+          <li>Просмотр всех учебных групп</li>
+          <li>Просмотр образовательных программ</li>
+          <li>Просмотр приказов по мероприятиям</li>
+          <li>Просмотр приказов по образовательной деятельности</li>
+          <li>Просмотр приказов по основной деятельности</li>
+          <li>Просмотр входящей документации</li>
+          <li>Просмотр исходящей документации</li>
+          <li>Просмотр положений о мероприятиях</li>
+          <li>Просмотр положений, инструкций и правил</li>
+          <li>Просмотр мероприятий</li>
+          <li>Просмотр учета достижений в мероприятиях</li>
+          <li>Просмотр учета ответственности работников</li>
+          <li>Просмотр пользователей</li>
+          <li>Просмотр справочника шаблонов сертификатов</li>
+        </ul>
+      </div>
+
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+      <span>© ЦСХД 2026</span>
+      <span class="powered">Powered by Yii Framework</span>
+    </footer>
+
+  </div>
+</body>
+</html>

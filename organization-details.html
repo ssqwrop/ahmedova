@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Организация — ЦСХД</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #C7DCE8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 1180px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* ===== Шапка ===== */
+  .header {
+    background: #3C4D5C;
+    border-radius: 14px;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .header-left { display: flex; align-items: baseline; gap: 18px; }
+  .header .logo { color: #FFFFFF; font-size: 26px; font-weight: 700; letter-spacing: 0.5px; }
+  .header .subtitle { color: #E6EDF3; font-size: 14px; font-family: 'Arial', sans-serif; }
+  .header-right { display: flex; align-items: center; gap: 16px; }
+  .header-right .profile-link { color: #E6EDF3; font-size: 15px; text-decoration: none; font-family: 'Georgia', serif; }
+  .header-right .profile-link:hover { text-decoration: underline; }
+  .logout-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 50%; text-decoration: none; transition: 0.15s;
+  }
+  .logout-btn:hover { background: rgba(255,255,255,0.12); }
+  .logout-btn svg {
+    width: 22px; height: 22px; stroke: #E6EDF3; fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  /* ===== Хлебные крошки ===== */
+  .breadcrumbs {
+    background: #F5F2EC; border-radius: 16px; padding: 16px 24px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 17px; color: #2F4658;
+    box-shadow: 0 3px 10px rgba(47, 70, 88, 0.10);
+  }
+  .breadcrumbs .back-arrow {
+    display: flex; align-items: center; color: #2F4658;
+    text-decoration: none; margin-right: 6px;
+  }
+  .breadcrumbs .back-arrow svg {
+    width: 20px; height: 20px; stroke: #2F4658; fill: none;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .breadcrumbs a { color: #2F4658; text-decoration: none; }
+  .breadcrumbs a:hover { text-decoration: underline; }
+  .breadcrumbs .sep { color: #6B8597; }
+
+  /* ===== Верхний блок ===== */
+  .toolbar-card {
+    background: #F5F2EC; border-radius: 18px; padding: 26px 40px 30px 40px;
+    box-shadow: 0 6px 16px rgba(47, 70, 88, 0.14);
+  }
+  .page-title {
+    font-size: 30px; font-weight: 700; color: #2F4658;
+    margin-bottom: 14px; line-height: 1.25;
+  }
+  .toolbar { display: flex; align-items: center; gap: 14px; }
+  .btn-teal {
+    height: 36px; padding: 0 22px; background: #7FB8B0; color: #1F3A3A;
+    border: none; border-radius: 10px; font-family: 'Georgia', serif;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 3px 8px rgba(47, 70, 88, 0.16); transition: 0.15s;
+  }
+  .btn-teal:hover { background: #6CA8A0; }
+  .btn-red {
+    height: 36px; padding: 0 22px; background: #C97A75; color: #FFFFFF;
+    border: none; border-radius: 10px; font-family: 'Georgia', serif;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 3px 8px rgba(47, 70, 88, 0.16); transition: 0.15s;
+  }
+  .btn-red:hover { background: #B36660; }
+
+  /* ===== Блок ошибки ===== */
+  .error-banner {
+    background: #F5C7BE;
+    border: 2px solid #B36660;
+    border-radius: 14px;
+    padding: 16px 22px;
+    font-size: 17px;
+    color: #5C2A24;
+    font-family: 'Georgia', serif;
+    box-shadow: 0 4px 12px rgba(179, 102, 96, 0.25);
+    display: none;
+  }
+  .error-banner.visible { display: block; }
+
+  /* ===== Сетка двух колонок ===== */
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .panel {
+    background: #F5F2EC;
+    border-radius: 18px;
+    padding: 22px 26px 26px 26px;
+    box-shadow: 0 6px 16px rgba(47, 70, 88, 0.14);
+  }
+  .panel-heading {
+    text-align: center;
+    font-size: 19px;
+    font-weight: 700;
+    color: #2F4658;
+    margin-bottom: 14px;
+  }
+
+  /* Поля */
+  .field { margin-bottom: 12px; }
+  .field-label {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2F4658;
+    margin-bottom: 4px;
+  }
+  .field-value {
+    font-size: 14px;
+    color: #22313F;
+    padding-bottom: 6px;
+    border-bottom: 1.2px solid #3C4D5C;
+    line-height: 1.35;
+    min-height: 24px;
+  }
+
+  /* ===== Футер ===== */
+  .footer {
+    background: #3C4D5C; border-radius: 14px; padding: 14px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    color: #E6EDF3; font-size: 14px; font-family: 'Arial', sans-serif;
+  }
+  .footer .powered { color: #E6EDF3; text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .columns { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Шапка -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">ЦСХД</div>
+        <div class="subtitle">Админ-панель</div>
+      </div>
+      <div class="header-right">
+        <a href="личный кабинет.html" class="profile-link">Личный кабинет</a>
+        <a href="авторизация.html" class="logout-btn" title="Выход">
+          <svg viewBox="0 0 24 24">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Хлебные крошки -->
+    <div class="breadcrumbs">
+      <a href="главная.html" class="back-arrow" title="Назад">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a href="главная.html">/ Главная</a>
+      <span class="sep">/</span>
+      <a href="organizations.html">Организации</a>
+      <span class="sep">/</span>
+      <span>ГБОУ АО "Школа-интернат №3 для обучающихся с ограниченными возможностями здоровья"</span>
+    </div>
+
+    <!-- Верхний блок -->
+    <section class="toolbar-card">
+      <h1 class="page-title">ГБОУ АО "Школа-интернат №3 для обучающихся с ограниченными возможностями здоровья"</h1>
+      <div class="toolbar">
+        <button type="button" class="btn-teal">Редактировать</button>
+        <button type="button" class="btn-red" id="btnDelete">Удалить</button>
+      </div>
+    </section>
+
+    <!-- Блок ошибки -->
+    <div class="error-banner" id="errorBanner">
+      Ошибка ЭД011: Во входящем письме отсутствует скан документа
+    </div>
+
+    <!-- Две колонки -->
+    <div class="columns">
+
+      <!-- Левая колонка: Основное -->
+      <section class="panel">
+        <h2 class="panel-heading">Основное</h2>
+
+        <div class="field">
+          <div class="field-label">Тип</div>
+          <div class="field-value">Образовательное учреждение</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Название</div>
+          <div class="field-value">ГБОУ АО "Школа-интернат №3 для обучающихся с ограниченными возможностями здоровья"</div>
+        </div>
+        <div class="field">
+          <div class="field-label">Краткое название</div>
+          <div class="field-value">ГБОУ АО "Школа-интернат №3 для обучающихся с ограниченными возможностями здоровья"</div>
+        </div>
+      </section>
+
+      <!-- Правая колонка: Данные контрагента -->
+      <section class="panel">
+        <h2 class="panel-heading">Данные контрагента</h2>
+
+        <div class="field">
+          <div class="field-label">ИНН</div>
+          <div class="field-value">3015094134</div>
+        </div>
+        <div class="field">
+          <div class="field-label">ОКВЭД</div>
+          <div class="field-value"></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Категория СМСП</div>
+          <div class="field-value"></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Форма собственности</div>
+          <div class="field-value"></div>
+        </div>
+        <div class="field">
+          <div class="field-label">E-mail</div>
+          <div class="field-value"></div>
+        </div>
+        <div class="field">
+          <div class="field-label">ФИО руководителя</div>
+          <div class="field-value"></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Номер телефона</div>
+          <div class="field-value"></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Сайт</div>
+          <div class="field-value"></div>
+        </div>
+        <div class="field">
+          <div class="field-label">Комментарий</div>
+          <div class="field-value"></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Футер -->
+    <footer class="footer">
+      <span>© ЦСХД 2026</span>
+      <span class="powered">Powered by Yii Framework</span>
+    </footer>
+
+  </div>
+
+<script>
+  const btnDelete = document.getElementById('btnDelete');
+  const errorBanner = document.getElementById('errorBanner');
+  btnDelete.addEventListener('click', () => {
+    errorBanner.classList.toggle('visible');
+  });
+</script>
+</body>
+</html>

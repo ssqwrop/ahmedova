@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Авторизация — ЦСХД</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #C7DCE8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 1180px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Шапка */
+  .header {
+    background: #3C4D5C;
+    border-radius: 14px;
+    padding: 14px 28px;
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+  }
+  .header .logo {
+    color: #FFFFFF;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    font-family: 'Georgia', serif;
+  }
+  .header .subtitle {
+    color: #E6EDF3;
+    font-size: 14px;
+    font-family: 'Arial', sans-serif;
+    font-weight: 400;
+  }
+
+  /* Основной блок */
+  .card {
+    background: #F5F2EC;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    min-height: 560px;
+    position: relative;
+  }
+
+  /* Левая часть с формой */
+  .card-left {
+    flex: 0 0 50%;
+    padding: 48px 56px 48px 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  .title {
+    font-family: 'Georgia', serif;
+    font-size: 44px;
+    font-weight: 400;
+    color: #2F4658;
+    margin-bottom: 26px;
+    letter-spacing: 0.5px;
+  }
+
+  .welcome {
+    font-family: 'Georgia', serif;
+    font-size: 19px;
+    line-height: 1.45;
+    color: #22313F;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .divider {
+    height: 2px;
+    background: #2F4658;
+    width: 100%;
+    margin-bottom: 22px;
+  }
+
+  /* Поля */
+  .field {
+    margin-bottom: 16px;
+  }
+  .field input {
+    width: 100%;
+    height: 40px;
+    padding: 0 18px;
+    font-size: 15px;
+    font-family: 'Arial', sans-serif;
+    color: #22313F;
+    background: #CDE6F5;
+    border: 2px solid #6FA5C4;
+    border-radius: 20px;
+    outline: none;
+    transition: 0.15s;
+  }
+  .field input::placeholder {
+    color: #3A4E5C;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .field input:focus {
+    border-color: #3C7EA6;
+    background: #DCEFFA;
+  }
+
+  .forgot {
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    font-size: 15px;
+    color: #22313F;
+    margin: 6px 0 18px 0;
+  }
+  .forgot a {
+    color: #22313F;
+    text-decoration: none;
+  }
+  .forgot a:hover {
+    text-decoration: underline;
+  }
+
+  .submit-wrap {
+    display: flex;
+    justify-content: center;
+  }
+  .btn-submit {
+    height: 44px;
+    min-width: 150px;
+    padding: 0 36px;
+    font-family: 'Georgia', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: #6FA5C4;
+    border: none;
+    border-radius: 22px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(47, 70, 88, 0.25);
+    transition: 0.15s;
+  }
+  .btn-submit:hover {
+    background: #5C93B4;
+  }
+
+  /* Правая часть с волной */
+  .card-right {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Волнистый край — белая форма поверх правой части */
+  .wave {
+    position: absolute;
+    inset: 0;
+    background: #F5F2EC;
+    clip-path: path('M 90,0 C 170,60 130,140 150,230 C 170,330 100,420 160,560 L 0,560 L 0,0 Z');
+    z-index: 2;
+  }
+
+  /* Декоративный фон справа */
+  .card-right-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 40%, #8FC7DE 0%, #5A9EC0 45%, #3A7A9E 100%);
+  }
+  /* Мягкие "волнистые линии" имитация текстуры */
+  .card-right-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-radial-gradient(circle at 75% 45%, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 3px, transparent 3px, transparent 18px);
+    mix-blend-mode: overlay;
+  }
+
+  /* Футер */
+  .footer {
+    background: #3C4D5C;
+    border-radius: 14px;
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #E6EDF3;
+    font-size: 14px;
+    font-family: 'Arial', sans-serif;
+  }
+  .footer .powered {
+    color: #E6EDF3;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 900px) {
+    .card { flex-direction: column; }
+    .card-left { padding: 40px 28px; flex: 1; }
+    .card-right { min-height: 220px; }
+    .wave { clip-path: none; display: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <!-- Шапка -->
+    <header class="header">
+      <div class="logo">ЦСХД</div>
+      <div class="subtitle">Админ-панель</div>
+    </header>
+
+    <!-- Основной блок -->
+    <main class="card">
+      <div class="card-left">
+        <h1 class="title">Авторизация</h1>
+        <p class="welcome">
+          Добро пожаловать в ЦСХД!<br>
+          Для входа используйте свою рабочую<br>
+          почту с доменом @schooltech.ru
+        </p>
+        <div class="divider"></div>
+
+        <form action="главная.html" method="get">
+          <div class="field">
+            <input type="email" name="email" placeholder="E-mail" required autocomplete="username">
+          </div>
+          <div class="field">
+            <input type="password" name="password" placeholder="Пароль" required autocomplete="current-password">
+          </div>
+
+          <div class="forgot">
+            <a href="#">Забыли пароль?</a>
+          </div>
+
+          <div class="submit-wrap">
+            <button type="submit" class="btn-submit">Войти</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card-right">
+        <div class="card-right-bg"></div>
+        <div class="wave"></div>
+      </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+      <span>© ЦСХД 2026</span>
+      <span class="powered">Powered by Yii Framework</span>
+    </footer>
+  </div>
+</body>
+</html>
